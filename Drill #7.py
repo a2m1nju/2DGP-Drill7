@@ -25,6 +25,18 @@ class Boy:
         self.frame = random.randint(0, 7)
     pass
 
+class Ball():
+    def __init__(self):
+        self.x = random.randint(100, 700)
+        self.y = 599
+        self.image = load_image('ball41x41.png')
+
+    def draw(self):
+        self.image.draw(self.x, self.y)
+
+    def update(self):
+        self.y = max(70, self.y - 10)
+
 def handle_events():
     global running
     events = get_events()
@@ -46,6 +58,9 @@ def reset_world():
 
     team = [Boy() for _ in range(11)]
     world += team
+
+    ball = [Ball() for _ in range(20)]
+    world += ball
     pass
 
 def update_world():
