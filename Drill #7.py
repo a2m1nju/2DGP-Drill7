@@ -29,13 +29,14 @@ class Ball():
     def __init__(self):
         self.x = random.randint(100, 700)
         self.y = 599
+        self.speed = random.randint(5, 20)
         self.image = load_image('ball41x41.png')
 
     def draw(self):
         self.image.draw(self.x, self.y)
 
     def update(self):
-        self.y = max(70, self.y - 10)
+        self.y = max(70, self.y - self.speed)
 
 def handle_events():
     global running
