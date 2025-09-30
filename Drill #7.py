@@ -14,12 +14,23 @@ def handle_events():
 def reset_world():
     global running
     running = True
+
+    global world
+    world = []
     pass
 
 def update_world():
+    for game_object in world:
+        game_object.update()
     pass
 
 def render_world():
+    clear_canvas()
+
+    for game_object in world:
+        game_object.draw()
+
+    update_canvas()
     pass
 
 open_canvas()
