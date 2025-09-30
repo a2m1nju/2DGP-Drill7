@@ -11,6 +11,20 @@ class Grass:
     def update(self):
         pass
 
+class Boy:
+    def __init__(self):
+        self.x = random.randint(100, 700)
+        self.image = load_image('run_animation.png')
+        self.frame = random.randint(0, 7)
+
+    def draw(self):
+        self.image.clip_draw(self.frame * 100, 0, 100, 100, self.x, 90)
+
+    def update(self):
+        self.x += 5
+        self.frame = random.randint(0, 7)
+    pass
+
 def handle_events():
     global running
     events = get_events()
@@ -29,6 +43,9 @@ def reset_world():
 
     grass = Grass()
     world.append(grass)
+
+    team = [Boy() for _ in range(11)]
+    world += team
     pass
 
 def update_world():
