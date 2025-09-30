@@ -1,6 +1,16 @@
 from pico2d import *
 import random
 
+class Grass:
+    def __init__(self):
+        self.image = load_image('grass.png')
+
+    def draw(self):
+        self.image.draw(400, 30)
+
+    def update(self):
+        pass
+
 def handle_events():
     global running
     events = get_events()
@@ -10,13 +20,15 @@ def handle_events():
         elif event.type == SDL_KEYDOWN and event.key == SDLK_ESCAPE:
             running = False
 
-
 def reset_world():
     global running
     running = True
 
     global world
     world = []
+
+    grass = Grass()
+    world.append(grass)
     pass
 
 def update_world():
