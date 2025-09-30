@@ -26,11 +26,11 @@ class Boy:
     pass
 
 class Ball():
-    def __init__(self):
-        self.x = random.randint(100, 700)
+    def __init__(self, image_file):
+        self.x = random.randint(30, 770)
         self.y = 599
         self.speed = random.randint(5, 20)
-        self.image = load_image('ball41x41.png')
+        self.image = load_image(image_file)
 
     def draw(self):
         self.image.draw(self.x, self.y)
@@ -60,8 +60,11 @@ def reset_world():
     team = [Boy() for _ in range(11)]
     world += team
 
-    ball = [Ball() for _ in range(20)]
-    world += ball
+    Big_ball = [Ball('ball41x41.png') for _ in range(10)]
+    world += Big_ball
+
+    Small_ball = [Ball('ball21x21.png') for _ in range(10)]
+    world += Small_ball
     pass
 
 def update_world():
